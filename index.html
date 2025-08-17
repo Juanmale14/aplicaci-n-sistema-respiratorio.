@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Respiratorio Interactivo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .organ-part {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .organ-part:hover {
+            filter: brightness(1.2);
+            transform: scale(1.05);
+        }
+        
+        .selected {
+            filter: brightness(1.3) drop-shadow(0 0 10px rgba(59, 130, 246, 0.8));
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .breathing-animation {
+            animation: breathe 4s ease-in-out infinite;
+        }
+        
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+<style type="text/css">
+.grande { font-size: 60px; }
+</style>
+<script>
+// Escribir aqui el código Javascript
+</script>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width: 640px){.container{max-width:640px}}@media (min-width: 768px){.container{max-width:768px}}@media (min-width: 1024px){.container{max-width:1024px}}@media (min-width: 1280px){.container{max-width:1280px}}@media (min-width: 1536px){.container{max-width:1536px}}.relative{position:relative}.mx-auto{margin-left:auto;margin-right:auto}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-6{margin-top:1.5rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.flex{display:flex}.grid{display:grid}.h-6{height:1.5rem}.h-full{height:100%}.min-h-96{min-height:24rem}.min-h-screen{min-height:100vh}.w-6{width:1.5rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.gap-8{gap:2rem}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-opacity-20{--tw-bg-opacity:0.2}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-blue-50{--tw-gradient-from:#eff6ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(239 246 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-green-400{--tw-gradient-from:#4ade80 var(--tw-gradient-from-position);--tw-gradient-to:rgb(74 222 128 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-blue-500{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.to-indigo-100{--tw-gradient-to:#e0e7ff var(--tw-gradient-to-position)}.fill-gray-700{fill:#374151}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-4{padding-left:1rem;padding-right:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-6xl{font-size:3.75rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94 / var(--tw-text-opacity, 1))}.text-purple-500{--tw-text-opacity:1;color:rgb(168 85 247 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-300{--tw-text-opacity:1;color:rgb(253 224 71 / var(--tw-text-opacity, 1))}.opacity-80{opacity:0.8}.opacity-90{opacity:0.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}@media (min-width: 1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}</style></head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">🫁 Sistema Respiratorio Interactivo</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Explora el fascinante mundo de la respiración. Haz clic en cada parte del sistema respiratorio para descubrir cómo funciona.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
+            <!-- Modelo 3D del Sistema Respiratorio -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6 text-center">Modelo Anatómico</h2>
+                
+                <div class="relative mx-auto" style="width: 400px; height: 600px;">
+                    <!-- SVG del Sistema Respiratorio Realista -->
+                    <svg viewBox="0 0 400 600" class="w-full h-full">
+                        <!-- Definiciones para gradientes y sombras -->
+                        <defs>
+                            <radialGradient id="lungGradient" cx="0.3" cy="0.3" r="0.8">
+                                <stop offset="0%" style="stop-color:#ff9999;stop-opacity:1"></stop>
+                                <stop offset="70%" style="stop-color:#ff6b6b;stop-opacity:1"></stop>
+                                <stop offset="100%" style="stop-color:#cc5555;stop-opacity:1"></stop>
+                            </radialGradient>
+                            <linearGradient id="tracheaGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#e8f4f8;stop-opacity:1"></stop>
+                                <stop offset="50%" style="stop-color:#b8dce8;stop-opacity:1"></stop>
+                                <stop offset="100%" style="stop-color:#87ceeb;stop-opacity:1"></stop>
+                            </linearGradient>
+                            <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.3"></feDropShadow>
+                            </filter>
+                        </defs>
+                        
+                        <!-- Contorno de cabeza y cuello -->
+                        <path d="M150 20 Q200 10 250 20 Q270 30 280 50 Q285 70 280 90 L270 110 Q260 120 250 125 L230 130 L170 130 Q150 125 140 110 L130 90 Q125 70 130 50 Q140 30 150 20 Z" fill="#f4c2a1" stroke="#d4a574" stroke-width="2" opacity="0.3"></path>
+                        
+                        <!-- Fosas nasales más realistas -->
+                        <g class="organ-part" data-organ="nariz">
+                            <path d="M190 45 Q200 40 210 45 Q215 50 210 55 Q200 60 190 55 Q185 50 190 45 Z" fill="#f4c2a1" stroke="#d4a574" stroke-width="1.5"></path>
+                            <ellipse cx="195" cy="50" rx="2" ry="4" fill="#8b4513"></ellipse>
+                            <ellipse cx="205" cy="50" rx="2" ry="4" fill="#8b4513"></ellipse>
+                        </g>
+                        <text x="220" y="45" text-anchor="start" class="text-xs font-medium fill-gray-700">Nariz</text>
+                        
+                        <!-- Boca -->
+                        <ellipse cx="200" cy="70" rx="12" ry="4" fill="#d4756b" class="organ-part" data-organ="boca" stroke="#b85450" stroke-width="1"></ellipse>
+                        <text x="220" y="75" text-anchor="start" class="text-xs font-medium fill-gray-700">Boca</text>
+                        
+                        <!-- Faringe más anatómica -->
+                        <path d="M190 75 Q200 80 210 75 L215 95 Q210 105 200 108 Q190 105 185 95 Z" fill="#e6b3cc" class="organ-part" data-organ="faringe" stroke="#d199b8" stroke-width="1.5"></path>
+                        <text x="225" y="90" text-anchor="start" class="text-xs font-medium fill-gray-700">Faringe</text>
+                        
+                        <!-- Laringe con forma más realista -->
+                        <path d="M185 108 Q200 105 215 108 L220 125 Q215 135 200 138 Q185 135 180 125 Z" fill="#98d982" class="organ-part" data-organ="laringe" stroke="#7bc65c" stroke-width="1.5" filter="url(#shadow)"></path>
+                        <text x="230" y="125" text-anchor="start" class="text-xs font-medium fill-gray-700">Laringe</text>
+                        
+                        <!-- Tráquea con anillos cartilaginosos -->
+                        <g class="organ-part breathing-animation" data-organ="traquea">
+                            <rect x="190" y="138" width="20" height="85" fill="url(#tracheaGradient)" stroke="#5a9fd4" stroke-width="1.5" rx="10" filter="url(#shadow)"></rect>
+                            <!-- Anillos de cartílago -->
+                            <line x1="188" y1="145" x2="212" y2="145" stroke="#4a7ba7" stroke-width="2"></line>
+                            <line x1="188" y1="155" x2="212" y2="155" stroke="#4a7ba7" stroke-width="2"></line>
+                            <line x1="188" y1="165" x2="212" y2="165" stroke="#4a7ba7" stroke-width="2"></line>
+                            <line x1="188" y1="175" x2="212" y2="175" stroke="#4a7ba7" stroke-width="2"></line>
+                            <line x1="188" y1="185" x2="212" y2="185" stroke="#4a7ba7" stroke-width="2"></line>
+                            <line x1="188" y1="195" x2="212" y2="195" stroke="#4a7ba7" stroke-width="2"></line>
+                            <line x1="188" y1="205" x2="212" y2="205" stroke="#4a7ba7" stroke-width="2"></line>
+                            <line x1="188" y1="215" x2="212" y2="215" stroke="#4a7ba7" stroke-width="2"></line>
+                        </g>
+                        <text x="220" y="180" text-anchor="start" class="text-xs font-medium fill-gray-700">Tráquea</text>
+                        
+                        <!-- Bronquios principales con bifurcación realista -->
+                        <g class="organ-part" data-organ="bronquios">
+                            <!-- Bronquio izquierdo -->
+                            <path d="M200 223 Q180 235 160 250 Q145 265 135 285" fill="none" stroke="url(#tracheaGradient)" stroke-width="14" stroke-linecap="round" filter="url(#shadow)"></path>
+                            <!-- Bronquio derecho (más corto y ancho) -->
+                            <path d="M200 223 Q220 235 240 248 Q255 260 265 280" fill="none" stroke="url(#tracheaGradient)" stroke-width="16" stroke-linecap="round" filter="url(#shadow)"></path>
+                        </g>
+                        <text x="110" y="275" text-anchor="middle" class="text-xs font-medium fill-gray-700">Bronquios</text>
+                        
+                        <!-- Pulmón izquierdo (2 lóbulos) -->
+                        <g class="organ-part breathing-animation" data-organ="pulmones">
+                            <!-- Lóbulo superior izquierdo -->
+                            <path d="M80 280 Q120 260 160 280 Q180 300 175 340 Q170 380 150 400 Q120 420 90 400 Q60 380 65 340 Q70 300 80 280 Z" fill="url(#lungGradient)" stroke="#cc5555" stroke-width="2" filter="url(#shadow)" opacity="0.9"></path>
+                            <!-- Lóbulo inferior izquierdo -->
+                            <path d="M90 400 Q120 420 150 400 Q175 420 170 460 Q165 500 140 520 Q110 540 80 520 Q50 500 55 460 Q60 420 90 400 Z" fill="url(#lungGradient)" stroke="#cc5555" stroke-width="2" filter="url(#shadow)" opacity="0.9"></path>
+                        </g>
+                        
+                        <!-- Pulmón derecho (3 lóbulos) -->
+                        <g class="organ-part breathing-animation" data-organ="pulmones">
+                            <!-- Lóbulo superior derecho -->
+                            <path d="M240 270 Q280 250 320 270 Q340 290 335 330 Q330 370 310 390 Q280 410 250 390 Q220 370 225 330 Q230 290 240 270 Z" fill="url(#lungGradient)" stroke="#cc5555" stroke-width="2" filter="url(#shadow)" opacity="0.9"></path>
+                            <!-- Lóbulo medio derecho -->
+                            <path d="M250 390 Q280 410 310 390 Q335 410 330 440 Q325 470 305 485 Q275 500 245 485 Q215 470 220 440 Q225 410 250 390 Z" fill="url(#lungGradient)" stroke="#cc5555" stroke-width="2" filter="url(#shadow)" opacity="0.9"></path>
+                            <!-- Lóbulo inferior derecho -->
+                            <path d="M245 485 Q275 500 305 485 Q330 500 325 540 Q320 580 300 600 Q270 620 240 600 Q210 580 215 540 Q220 500 245 485 Z" fill="url(#lungGradient)" stroke="#cc5555" stroke-width="2" filter="url(#shadow)" opacity="0.9"></path>
+                        </g>
+                        
+                        <!-- Bronquiolos con ramificación más realista -->
+                        <g class="organ-part" data-organ="bronquiolos">
+                            <!-- Ramificaciones izquierdas -->
+                            <path d="M135 285 Q120 300 105 320 Q95 335 90 350" fill="none" stroke="#6495ED" stroke-width="6" stroke-linecap="round"></path>
+                            <path d="M135 285 Q150 300 165 320 Q175 335 180 350" fill="none" stroke="#6495ED" stroke-width="6" stroke-linecap="round"></path>
+                            <path d="M105 320 Q95 335 85 350 Q80 365 78 380" fill="none" stroke="#4169E1" stroke-width="4" stroke-linecap="round"></path>
+                            <path d="M165 320 Q175 335 185 350 Q190 365 192 380" fill="none" stroke="#4169E1" stroke-width="4" stroke-linecap="round"></path>
+                            <path d="M90 350 Q85 365 82 380 Q80 395 79 410" fill="none" stroke="#1E90FF" stroke-width="3" stroke-linecap="round"></path>
+                            <path d="M180 350 Q185 365 188 380 Q190 395 191 410" fill="none" stroke="#1E90FF" stroke-width="3" stroke-linecap="round"></path>
+                            
+                            <!-- Ramificaciones derechas -->
+                            <path d="M265 280 Q280 295 295 315 Q305 330 310 345" fill="none" stroke="#6495ED" stroke-width="6" stroke-linecap="round"></path>
+                            <path d="M265 280 Q250 295 235 315 Q225 330 220 345" fill="none" stroke="#6495ED" stroke-width="6" stroke-linecap="round"></path>
+                            <path d="M295 315 Q305 330 315 345 Q320 360 322 375" fill="none" stroke="#4169E1" stroke-width="4" stroke-linecap="round"></path>
+                            <path d="M235 315 Q225 330 215 345 Q210 360 208 375" fill="none" stroke="#4169E1" stroke-width="4" stroke-linecap="round"></path>
+                            <path d="M310 345 Q315 360 318 375 Q320 390 321 405" fill="none" stroke="#1E90FF" stroke-width="3" stroke-linecap="round"></path>
+                            <path d="M220 345 Q215 360 212 375 Q210 390 209 405" fill="none" stroke="#1E90FF" stroke-width="3" stroke-linecap="round"></path>
+                        </g>
+                        <text x="200" y="430" text-anchor="middle" class="text-xs font-medium fill-gray-700">Bronquiolos</text>
+                        
+                        <!-- Alvéolos distribuidos de forma más realista -->
+                        <g class="organ-part" data-organ="alveolos">
+                            <!-- Alvéolos izquierdos -->
+                            <circle cx="85" cy="380" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="95" cy="390" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="105" cy="400" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="115" cy="410" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="125" cy="420" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="135" cy="430" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="145" cy="440" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="155" cy="450" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="165" cy="460" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="120" cy="470" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="100" cy="480" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            
+                            <!-- Alvéolos derechos -->
+                            <circle cx="315" cy="375" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="305" cy="385" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="295" cy="395" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="285" cy="405" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="275" cy="415" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="265" cy="425" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="255" cy="435" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="245" cy="445" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="235" cy="455" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="280" cy="465" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                            <circle cx="300" cy="475" r="2.5" fill="#ff4757" opacity="0.8"></circle>
+                        </g>
+                        <text x="200" y="490" text-anchor="middle" class="text-xs font-medium fill-gray-700">Alvéolos</text>
+                        
+                        <!-- Diafragma con forma más anatómica -->
+                        <path d="M80 530 Q120 520 160 525 Q200 530 240 525 Q280 520 320 530 Q340 540 335 550 Q320 560 280 555 Q240 560 200 555 Q160 560 120 555 Q80 550 75 540 Q80 535 80 530 Z" fill="#d4a574" class="organ-part selected" data-organ="diafragma" stroke="#b8956b" stroke-width="2" filter="url(#shadow)"></path>
+                        <text x="200" y="575" text-anchor="middle" class="text-xs font-medium fill-gray-700">Diafragma</text>
+                        
+                        <!-- Costillas para contexto anatómico -->
+                        <g opacity="0.3">
+                            <path d="M60 300 Q80 290 100 300 Q120 310 140 300" fill="none" stroke="#e0e0e0" stroke-width="3"></path>
+                            <path d="M260 300 Q280 310 300 300 Q320 290 340 300" fill="none" stroke="#e0e0e0" stroke-width="3"></path>
+                            <path d="M65 350 Q85 340 105 350 Q125 360 145 350" fill="none" stroke="#e0e0e0" stroke-width="3"></path>
+                            <path d="M255 350 Q275 360 295 350 Q315 340 335 350" fill="none" stroke="#e0e0e0" stroke-width="3"></path>
+                            <path d="M70 400 Q90 390 110 400 Q130 410 150 400" fill="none" stroke="#e0e0e0" stroke-width="3"></path>
+                            <path d="M250 400 Q270 410 290 400 Q310 390 330 400" fill="none" stroke="#e0e0e0" stroke-width="3"></path>
+                        </g>
+                    </svg>
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-600">💡 Haz clic en cualquier parte para explorar</p>
+                </div>
+            </div>
+
+            <!-- Panel de Información -->
+            <div class="space-y-6">
+                <div id="info-panel" class="info-card min-h-96">
+                <div class="text-center mb-6">
+                    <div class="text-6xl mb-4">💪</div>
+                    <h3 class="text-3xl font-bold mb-2">Diafragma</h3>
+                    <p class="text-xl opacity-90 font-medium">Principal músculo respiratorio que permite la inspiración y espiración</p>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold mb-3 opacity-90">📖 Descripción:</h4>
+                    <p class="text-base opacity-80 leading-relaxed">El diafragma es un músculo en forma de cúpula que separa la cavidad torácica del abdomen. Es el músculo más importante para la respiración. Cuando se contrae, se aplana y aumenta el espacio en los pulmones, creando una presión negativa que succiona el aire hacia adentro.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-3 opacity-90">✨ Datos interesantes:</h4>
+                    <ul class="space-y-2">
+                        
+                            <li class="flex items-start space-x-2">
+                                <span class="text-yellow-300 text-lg">•</span>
+                                <span class="text-sm opacity-80">Se contrae unas 23,000 veces al día</span>
+                            </li>
+                        
+                            <li class="flex items-start space-x-2">
+                                <span class="text-yellow-300 text-lg">•</span>
+                                <span class="text-sm opacity-80">Puede moverse hasta 10 cm durante la respiración profunda</span>
+                            </li>
+                        
+                            <li class="flex items-start space-x-2">
+                                <span class="text-yellow-300 text-lg">•</span>
+                                <span class="text-sm opacity-80">También ayuda en funciones como toser y estornudar</span>
+                            </li>
+                        
+                    </ul>
+                </div>
+            </div>
+
+                <!-- Datos curiosos -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <h4 class="text-xl font-semibold text-gray-800 mb-4">🤔 ¿Sabías que...?</h4>
+                    <div id="fun-facts" class="space-y-3">
+                <div class="flex items-start space-x-3">
+                    <span class="text-blue-500 text-xl">•</span>
+                    <p class="text-gray-700">El sistema respiratorio trabaja las 24 horas del día</p>
+                </div>
+            
+                <div class="flex items-start space-x-3">
+                    <span class="text-blue-500 text-xl">•</span>
+                    <p class="text-gray-700">Respiramos automáticamente sin pensarlo</p>
+                </div>
+            
+                <div class="flex items-start space-x-3">
+                    <span class="text-blue-500 text-xl">•</span>
+                    <p class="text-gray-700">El oxígeno es vital para todas las células del cuerpo</p>
+                </div>
+            </div>
+                </div>
+
+                <!-- Proceso de respiración -->
+                <div class="bg-gradient-to-r from-green-400 to-blue-500 rounded-2xl p-6 text-white shadow-lg">
+                    <h4 class="text-xl font-semibold mb-4">🔄 El Proceso de Respiración</h4>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-white bg-opacity-20 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+                            <span>Inspiración: El aire entra por nariz/boca</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-white bg-opacity-20 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+                            <span>El aire viaja por tráquea y bronquios</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-white bg-opacity-20 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+                            <span>Llega a los alvéolos para intercambio gaseoso</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-white bg-opacity-20 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">4</span>
+                            <span>Espiración: Sale el CO₂</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Información detallada de cada órgano
+        const organInfo = {
+            nariz: {
+                name: "Fosas Nasales",
+                emoji: "👃",
+                function: "Filtran, calientan y humidifican el aire que respiramos",
+                description: "Las fosas nasales son la primera línea de defensa de nuestro sistema respiratorio. Están recubiertas de vellos diminutos llamados cilios y mucosa que atrapan partículas de polvo, bacterias y otros contaminantes. Además, calientan el aire frío y lo humidifican antes de que llegue a los pulmones.",
+                facts: [
+                    "Pueden detectar más de 1 billón de olores diferentes",
+                    "Producen hasta 1 litro de mucosidad al día",
+                    "Los vellos nasales actúan como filtros naturales"
+                ]
+            },
+            boca: {
+                name: "Cavidad Oral",
+                emoji: "👄",
+                function: "Vía alternativa de entrada del aire, especialmente durante el ejercicio",
+                description: "Aunque la nariz es la vía preferida para respirar, la boca puede servir como entrada alternativa del aire. Esto es especialmente útil durante el ejercicio intenso cuando necesitamos más oxígeno rápidamente. Sin embargo, el aire que entra por la boca no se filtra tan eficientemente como por la nariz.",
+                facts: [
+                    "Permite respirar volúmenes mayores de aire",
+                    "Es la vía principal durante el habla y el canto",
+                    "No filtra el aire tan bien como la nariz"
+                ]
+            },
+            faringe: {
+                name: "Faringe",
+                emoji: "🔄",
+                function: "Conecta las vías respiratorias superiores con la laringe",
+                description: "La faringe es un tubo muscular que sirve como paso común para el aire y los alimentos. Se divide en tres partes: nasofaringe, orofaringe e hipofaringe. Tiene un papel crucial en la respiración, deglución y fonación.",
+                facts: [
+                    "Mide aproximadamente 13 cm de longitud",
+                    "Contiene las amígdalas que ayudan a combatir infecciones",
+                    "Es compartida por los sistemas respiratorio y digestivo"
+                ]
+            },
+            laringe: {
+                name: "Laringe",
+                emoji: "🎵",
+                function: "Produce la voz y protege las vías respiratorias inferiores",
+                description: "La laringe, conocida como 'caja de la voz', contiene las cuerdas vocales que vibran para producir sonidos. También actúa como una válvula que protege los pulmones, cerrándose durante la deglución para evitar que los alimentos entren en las vías respiratorias.",
+                facts: [
+                    "Contiene las cuerdas vocales que vibran para crear sonidos",
+                    "Se eleva durante la deglución para proteger las vías respiratorias",
+                    "El cartílago tiroides forma la 'nuez de Adán'"
+                ]
+            },
+            traquea: {
+                name: "Tráquea",
+                emoji: "🚇",
+                function: "Conduce el aire desde la laringe hasta los bronquios",
+                description: "La tráquea es un tubo flexible de unos 10-12 cm de longitud, reforzado con anillos de cartílago en forma de C. Estos anillos mantienen la tráquea abierta mientras permiten flexibilidad durante la deglución. Está revestida de cilios que mueven las partículas hacia arriba.",
+                facts: [
+                    "Tiene unos 16-20 anillos de cartílago",
+                    "Los cilios se mueven 1000 veces por minuto",
+                    "Puede producir hasta 100 ml de mucosidad al día"
+                ]
+            },
+            bronquios: {
+                name: "Bronquios",
+                emoji: "🌳",
+                function: "Distribuyen el aire hacia cada pulmón",
+                description: "Los bronquios son las dos ramas principales que se forman cuando la tráquea se divide. El bronquio derecho es más corto y ancho que el izquierdo. Cada bronquio entra en su pulmón correspondiente y continúa dividiéndose en ramas más pequeñas.",
+                facts: [
+                    "El bronquio derecho es más vertical que el izquierdo",
+                    "Están reforzados con cartílago como la tráquea",
+                    "Se dividen en bronquios secundarios y terciarios"
+                ]
+            },
+            bronquiolos: {
+                name: "Bronquiolos",
+                emoji: "🌿",
+                function: "Regulan el flujo de aire hacia los alvéolos",
+                description: "Los bronquiolos son las ramas más pequeñas del árbol bronquial, con un diámetro menor a 1 mm. No tienen cartílago, pero sí músculo liso que puede contraerse o relajarse para regular el flujo de aire. Los bronquiolos terminales son los más pequeños y conducen directamente a los alvéolos.",
+                facts: [
+                    "Hay aproximadamente 30,000 bronquiolos en cada pulmón",
+                    "Pueden contraerse durante un ataque de asma",
+                    "No tienen cartílago, solo músculo liso"
+                ]
+            },
+            alveolos: {
+                name: "Alvéolos",
+                emoji: "🫧",
+                function: "Realizan el intercambio gaseoso entre el aire y la sangre",
+                description: "Los alvéolos son pequeños sacos de aire donde ocurre la magia de la respiración: el intercambio gaseoso. Sus paredes son extremadamente delgadas (0.5 micrómetros) y están rodeadas de capilares sanguíneos. Aquí el oxígeno pasa a la sangre y el dióxido de carbono sale de ella.",
+                facts: [
+                    "Cada pulmón tiene unos 150 millones de alvéolos",
+                    "Su superficie total equivale a una cancha de tenis",
+                    "El intercambio gaseoso toma solo 0.25 segundos"
+                ]
+            },
+            pulmones: {
+                name: "Pulmones",
+                emoji: "🫁",
+                function: "Órganos principales de la respiración",
+                description: "Los pulmones son dos órganos esponjosos ubicados en la cavidad torácica. El pulmón derecho tiene tres lóbulos y el izquierdo tiene dos (para hacer espacio al corazón). Están protegidos por las costillas y rodeados por las pleuras, membranas que facilitan su movimiento durante la respiración.",
+                facts: [
+                    "El pulmón derecho es más grande que el izquierdo",
+                    "Pueden contener hasta 6 litros de aire",
+                    "Procesan unos 11,000 litros de aire al día"
+                ]
+            },
+            diafragma: {
+                name: "Diafragma",
+                emoji: "💪",
+                function: "Principal músculo respiratorio que permite la inspiración y espiración",
+                description: "El diafragma es un músculo en forma de cúpula que separa la cavidad torácica del abdomen. Es el músculo más importante para la respiración. Cuando se contrae, se aplana y aumenta el espacio en los pulmones, creando una presión negativa que succiona el aire hacia adentro.",
+                facts: [
+                    "Se contrae unas 23,000 veces al día",
+                    "Puede moverse hasta 10 cm durante la respiración profunda",
+                    "También ayuda en funciones como toser y estornudar"
+                ]
+            }
+        };
+
+        // Elementos del DOM
+        const organParts = document.querySelectorAll('.organ-part');
+        const infoPanel = document.getElementById('info-panel');
+        const funFacts = document.getElementById('fun-facts');
+
+        // Función para mostrar información del órgano
+        function showOrganInfo(organKey) {
+            const organ = organInfo[organKey];
+            if (!organ) return;
+
+            // Remover selección anterior
+            document.querySelectorAll('.selected').forEach(el => {
+                el.classList.remove('selected');
+            });
+
+            // Seleccionar nuevo órgano
+            document.querySelectorAll(`[data-organ="${organKey}"]`).forEach(el => {
+                el.classList.add('selected');
+            });
+
+            // Actualizar panel de información
+            infoPanel.innerHTML = `
+                <div class="text-center mb-6">
+                    <div class="text-6xl mb-4">${organ.emoji}</div>
+                    <h3 class="text-3xl font-bold mb-2">${organ.name}</h3>
+                    <p class="text-xl opacity-90 font-medium">${organ.function}</p>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold mb-3 opacity-90">📖 Descripción:</h4>
+                    <p class="text-base opacity-80 leading-relaxed">${organ.description}</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-3 opacity-90">✨ Datos interesantes:</h4>
+                    <ul class="space-y-2">
+                        ${organ.facts.map(fact => `
+                            <li class="flex items-start space-x-2">
+                                <span class="text-yellow-300 text-lg">•</span>
+                                <span class="text-sm opacity-80">${fact}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+
+            // Actualizar datos curiosos relacionados
+            updateFunFacts(organKey);
+        }
+
+        // Función para actualizar datos curiosos
+        function updateFunFacts(organKey) {
+            const facts = {
+                nariz: [
+                    "La nariz puede recordar hasta 50,000 olores diferentes",
+                    "Respirar por la nariz es 50% más eficiente que por la boca",
+                    "Los estornudos pueden viajar a 160 km/h"
+                ],
+                traquea: [
+                    "La tráquea mide lo mismo que un lápiz de largo",
+                    "Sus anillos de cartílago evitan que se colapse",
+                    "Está conectada a las cuerdas vocales"
+                ],
+                pulmones: [
+                    "Si extendieras todos los alvéolos, cubrirían un campo de fútbol",
+                    "El pulmón derecho pesa más que el izquierdo",
+                    "Pueden flotar en el agua porque están llenos de aire"
+                ],
+                alveolos: [
+                    "Son tan pequeños que 8 alvéolos caben en 1 mm",
+                    "Se regeneran completamente cada 8 días",
+                    "El intercambio de gases ocurre 12-20 veces por minuto"
+                ]
+            };
+
+            const selectedFacts = facts[organKey] || [
+                "El sistema respiratorio trabaja las 24 horas del día",
+                "Respiramos automáticamente sin pensarlo",
+                "El oxígeno es vital para todas las células del cuerpo"
+            ];
+
+            funFacts.innerHTML = selectedFacts.map((fact, index) => `
+                <div class="flex items-start space-x-3">
+                    <span class="text-blue-500 text-xl">•</span>
+                    <p class="text-gray-700">${fact}</p>
+                </div>
+            `).join('');
+        }
+
+        // Event listeners para las partes del órgano
+        organParts.forEach(part => {
+            part.addEventListener('click', (e) => {
+                e.preventDefault();
+                const organKey = part.getAttribute('data-organ');
+                showOrganInfo(organKey);
+            });
+        });
+
+        // Mostrar información inicial
+        showOrganInfo('pulmones');
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9708d43e8708013d',t:'MTc1NTQzMDExOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border: medium; visibility: hidden;"></iframe>
+
+
+</body></html>
